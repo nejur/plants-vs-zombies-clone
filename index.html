@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Plants vs Zombies Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="ui">
+    <div class="seed-packet selected" data-plant="peashooter">
+      <span class="name">Peashooter</span>
+      <span class="cost">75</span>
+    </div>
+    <div class="seed-packet" data-plant="sunflower">
+      <span class="name">Sunflower</span>
+      <span class="cost">15</span>
+    </div>
+    <div class="seed-packet" data-plant="wallnut">
+      <span class="name">Wall-nut</span>
+      <span class="cost">50</span>
+    </div>
+    <div class="seed-packet tool" data-tool="shovel" title="Shovel - Remove plant">
+      <span class="name">🔧</span>
+      <span class="cost">Shovel</span>
+    </div>
+    <button id="pause-btn" class="pause-btn" title="Pause (Space)">⏸️</button>
+  </div>
+  <div id="sun-counter">☀️ 50</div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
