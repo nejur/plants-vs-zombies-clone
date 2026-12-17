@@ -175,7 +175,7 @@ function drawCloud(x, y) {
 }
 
 function checkWinCondition() {
-  if (game.wave === 6 && game.zombies.length === 0 && game.zombiesRemaining === 0) {
+  if (game.wave === 7 && game.zombies.length === 0 && game.zombiesRemaining === 0) {
     game.win = true;
   }
 }
@@ -184,7 +184,8 @@ function drawUI() {
   ctx.fillStyle = "#fff";
   ctx.font = "16px Arial";
   ctx.textAlign = "left";
-  ctx.fillText(`Wave: ${game.wave}/6`, 10, 25);
+  const waveText = game.wave === 7 ? 'Wave: BOSS' : `Wave: ${game.wave}/6`;
+  ctx.fillText(waveText, 10, 25);
 
   if (game.selectedPlant) {
     ctx.fillStyle = "rgba(255,215,0,0.3)";
@@ -250,17 +251,17 @@ function drawWin() {
   ctx.fillStyle = "#44ff44";
   ctx.font = "48px Arial";
   ctx.textAlign = "center";
-  ctx.fillText("LEVEL COMPLETED!", canvas.width / 2, canvas.height / 2 - 40);
+  ctx.fillText("BOSS DEFEATED!", canvas.width / 2, canvas.height / 2 - 40);
   ctx.fillStyle = "#fff";
   ctx.font = "24px Arial";
-  ctx.fillText("All 6 waves defeated!", canvas.width / 2, canvas.height / 2 + 10);
-  ctx.fillText("Total zombies: 144", canvas.width / 2, canvas.height / 2 + 40);
+  ctx.fillText("You saved your garden!", canvas.width / 2, canvas.height / 2 + 10);
+  ctx.fillText("Total waves: 7 (6 + Boss)", canvas.width / 2, canvas.height / 2 + 40);
   ctx.font = "18px Arial";
   ctx.fillText("Refresh to play again", canvas.width / 2, canvas.height / 2 + 80);
 }
 
 function spawnZombies(dt) {
-  if (game.wave > 6) return;
+  if (game.wave > 7) return;
 
   game.zombieSpawnTimer -= dt;
 
@@ -273,6 +274,7 @@ function spawnZombies(dt) {
     case 4: zombieSpeed = 40; zombieHealth = 200; spawnCount = 2; break;
     case 5: zombieSpeed = 50; zombieHealth = 275; spawnCount = 3; break;
     case 6: zombieSpeed = 65; zombieHealth = 375; spawnCount = 4; break;
+    case 7: zombieSpeed = 25; zombieHealth = 1875; spawnCount = 1; break;
     default: zombieSpeed = 25; zombieHealth = 150; spawnCount = 1;
   }
 
@@ -280,13 +282,13 @@ function spawnZombies(dt) {
     const count = Math.min(spawnCount, game.zombiesRemaining);
     for (let i = 0; i < count; i++) {
       const row = Math.floor(Math.random() * GRID_ROWS);
-      game.zombies.push(new Zombie(row, zombieSpeed, zombieHealth));
+      game.zombies.push(new Zombie(row, zombieSpeed, zombieHealth, game.wave === 7));
       game.zombiesRemaining--;
     }
     game.zombieSpawnTimer = 3 + Math.random() * 4;
   }
 
-  if (game.zombiesRemaining === 0 && game.zombies.length === 0 && game.wave < 6) {
+  if (game.zombiesRemaining === 0 && game.zombies.length === 0 && game.wave < 7) {
     game.wave++;
     if (game.wave <= 3) {
       game.zombiesRemaining = game.wave * 3;
@@ -296,6 +298,8 @@ function spawnZombies(dt) {
       game.zombiesRemaining = 60;
     } else if (game.wave === 6) {
       game.zombiesRemaining = 120;
+    } else if (game.wave === 7) {
+      game.zombiesRemaining = 1;
     }
     game.zombieSpawnTimer = 2;
   }

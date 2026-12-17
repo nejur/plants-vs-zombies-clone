@@ -1,18 +1,19 @@
 import { Entity } from './Entity.js';
 
 export class Zombie extends Entity {
-  constructor(row, speed = 20, health = 150) {
+  constructor(row, speed = 20, health = 150, isBoss = false) {
     super(9, row);
     this.type = 'zombie';
     this.health = health;
     this.maxHealth = health;
     this.speed = speed;
-    this.color = '#8b4513';
-    this.width = 60;
-    this.height = 70;
+    this.isBoss = isBoss;
+    this.color = isBoss ? '#8b0000' : '#8b4513';
+    this.width = isBoss ? 90 : 60;
+    this.height = isBoss ? 100 : 70;
     this.x = 640;
-    this.y = row * 80 + 5;
-    this.attackCooldown = 1;
+    this.y = row * 80 + (isBoss ? -15 : 5);
+    this.attackCooldown = isBoss ? 1.5 : 1;
     this.attackTimer = 0;
     this.targetPlant = null;
   }
@@ -50,7 +51,7 @@ export class Zombie extends Entity {
   }
 
   attack(plant) {
-    plant.takeDamage(10);
+    plant.takeDamage(this.isBoss ? 20 : 10);
   }
 
   draw(ctx) {
@@ -114,6 +115,27 @@ export class Zombie extends Entity {
     ctx.fillRect(this.x + 12, this.y + 72, 18, 5);
     ctx.fillRect(this.x + 30, this.y + 72, 18, 5);
     
+    // Boss label and crown
+    if (this.isBoss) {
+      ctx.fillStyle = '#ffd700';
+      ctx.font = 'bold 14px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText('BOSS', this.x + this.width / 2, this.y - 6);
+      // Crown
+      ctx.fillStyle = '#ffd700';
+      ctx.beginPath();
+      ctx.moveTo(this.x + this.width / 2, this.y - 26);
+      ctx.lineTo(this.x + this.width / 2 - 14, this.y - 11);
+      ctx.lineTo(this.x + this.width / 2 - 8, this.y - 11);
+      ctx.lineTo(this.x + this.width / 2 - 8, this.y - 4);
+      ctx.lineTo(this.x + this.width / 2, this.y - 9);
+      ctx.lineTo(this.x + this.width / 2 + 8, this.y - 4);
+      ctx.lineTo(this.x + this.width / 2 + 8, this.y - 11);
+      ctx.lineTo(this.x + this.width / 2 + 14, this.y - 11);
+      ctx.closePath();
+      ctx.fill();
+    }
+
     // Health bar
     if (this.health < this.maxHealth) {
       const barWidth = this.width * (this.health / this.maxHealth);

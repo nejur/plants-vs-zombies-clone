@@ -19,12 +19,13 @@ export class Peashooter extends Plant {
   }
 
   get cooldown() {
-    return Math.max(0.3, 1.5 * Math.pow(0.85, this.mergeLevel - 1));
+    return Math.max(0.25, 1.5 * Math.pow(0.7, this.mergeLevel - 1));
   }
 
   merge() {
     this.mergeLevel++;
     this.health = Math.min(this.health + 30, this.maxHealth);
+    this.resetCooldown(); // Apply increased rate of fire immediately
     this.mergeFlash = 1;
   }
 
