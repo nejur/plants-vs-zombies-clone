@@ -274,7 +274,7 @@ function spawnZombies(dt) {
     case 4: zombieSpeed = 40; zombieHealth = 200; spawnCount = 2; break;
     case 5: zombieSpeed = 50; zombieHealth = 275; spawnCount = 3; break;
     case 6: zombieSpeed = 65; zombieHealth = 375; spawnCount = 4; break;
-    case 7: zombieSpeed = 25; zombieHealth = 1875; spawnCount = 1; break;
+    case 7: zombieSpeed = 25; zombieHealth = 7500; spawnCount = 1; break;
     default: zombieSpeed = 25; zombieHealth = 150; spawnCount = 1;
   }
 
